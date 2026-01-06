@@ -1,0 +1,207 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #0f172a, #22c55e, #06b6d4, #1e3a8a);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #22c55e;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,20%,50%,80%,100%{ transform: translateY(0); }
+    40%{ transform: translateY(-10px); }
+    60%{ transform: translateY(-5px); }
+}
+
+nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #06b6d4;
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 5%;
+    background: url('https://source.unsplash.com/featured/?hoodie,street,genz') no-repeat center/cover;
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.5);
+}
+
+.hero h1 {
+    font-size: 4rem;
+    margin:0;
+    z-index:1;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    animation:fadeUp 1.2s ease;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    margin: 20px 0;
+    z-index:1;
+    animation:fadeUp 1.5s ease;
+}
+
+.cta-button {
+    background: #22c55e;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    z-index:1;
+}
+
+.cta-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(34,197,94,0.8);
+}
+
+section.products {
+    padding: 100px 5%;
+    text-align: center;
+    background: #0f172a;
+}
+
+.products h2 {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: #22c55e;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background: #111827;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+    transition: transform 0.35s, box-shadow 0.35s;
+    opacity: 0;
+    transform: translateY(50px);
+    position: relative;
+}
+
+.product-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px rgba(34,197,94,0.5);
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    margin: 15px;
+    font-size: 1.5rem;
+    color: #22c55e;
+}
+
+.product-card p {
+    margin: 0 15px 15px;
+    color: #cbd5e1;
+}
+
+/* Hover glow for feature cards */
+.features .feature {
+    background:#111827;
+    padding:28px 24px;
+    border-radius:20px;
+    min-height:220px;
+    text-align:center;
+    transition: all 0.35s ease;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+
+.features .feature:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(0,0,0,.25), 0 0 20px rgba(34,197,94,0.4);
+}
+
+.features .feature::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background: linear-gradient(120deg, rgba(34,197,94,0.15), rgba(6,182,212,0.15));
+    opacity:0;
+    transition:.35s ease;
+}
+
+.features .feature:hover::before {
+    opacity:1;
+}
+
+footer {
+    background: #111827;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 30px;
+}
+
+@keyframes fadeUp {
+    from { opacity:0; transform: translateY(30px); }
+    to { opacity:1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .hero p { font-size: 1.2rem; }
+}
